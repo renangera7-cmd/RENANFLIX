@@ -1,0 +1,358 @@
+/* ==========================================
+   NETFLIX INSPIRED STYLES
+   ========================================== */
+
+/* Import Google Font Libre Baskerville */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;600;700;800&display=swap');
+
+/* Reset e Variáveis */
+:root {
+    --color-primary: #041428;
+    --color-secondary: #000a1f;
+    --color-accent: #0b3d91;
+    --color-accent-hover: #173f9f;
+    --color-text: #ffffff;
+    --color-text-secondary: #101111;
+    --color-border: rgba(1, 5, 14, 0.2);
+    --color-shadow-accent: rgba(11, 61, 145, 0.7);
+    --transition: all 0.3s ease;
+    --font-main: 'Libre Baskerville', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(120deg, #041428 0%, #03101f 40%, #00112d 72%, #000a1f 100%);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.brand-bar {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.brand-logo {
+    display: inline-block;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, rgba(11, 61, 145, 0.95), rgba(44, 84, 160, 0.95));
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(11, 61, 145, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.brand-logo:hover,
+.brand-logo:focus-visible {
+    color: #ffffff;
+    background: linear-gradient(90deg, rgba(22, 83, 151, 1), rgba(55, 108, 187, 1));
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(11, 61, 145, 0.8);
+}
+
+.brand-logo::before {
+    content: "\1F3AC";
+    margin-right: 8px;
+    opacity: 0.9;
+    transition: transform 0.25s ease;
+}
+
+.brand-logo:hover::before,
+.brand-logo:focus-visible::before {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   MAIN STRUCTURE
+   ========================================== */
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 110px 20px 40px;
+    gap: 60px;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #dce8ff 0%, #89aee8 50%, #3c69b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    animation: fadeInDown 0.8s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PROFILES SECTION
+   ========================================== */
+
+.profiles-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profiles-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    max-width: 800px;
+    width: 100%;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Item */
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    outline: none;
+}
+
+.profile-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile:focus-within,
+.profile:focus-visible,
+.profile.selected {
+    box-shadow: 0 0 30px 12px rgba(44, 40, 40, 0.35);
+    border: 2px solid rgba(56, 124, 212, 0.8);
+    transform: translateY(-3px);
+}
+
+.profile figure {
+    width: 100%;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+}
+
+.profile img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: var(--transition);
+    filter: brightness(0.8);
+}
+
+/* Hover Effect - Profile */
+.profile:hover img {
+    transform: scale(1.05);
+    filter: brightness(1);
+    box-shadow: 0 0 20px var(--color-accent);
+}
+
+/* Glow effect on hover */
+.profile:hover {
+    transform: translateY(-8px);
+}
+
+.profile:hover figure {
+    box-shadow: 0 12px 24px rgba(173, 198, 255, 0.65);
+}
+
+/* Profile Caption */
+figcaption {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: center;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.profile:hover figcaption {
+    color: var(--color-accent);
+    text-shadow: 0 0 10px var(--color-shadow-accent);
+}
+
+/* Add Profile Style */
+.profile--add img {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.profile--add:hover img {
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2), rgba(255, 255, 255, 0.1));
+}
+
+/* ==========================================
+   FOOTER / BUTTON
+   ========================================== */
+
+footer {
+    text-align: center;
+    padding-top: 30px;
+}
+
+.manage-profiles {
+    padding: 14px 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid var(--color-accent);
+    background-color: transparent;
+    color: var(--color-accent);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: var(--font-main);
+}
+
+.manage-profiles:hover {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    box-shadow: 0 0 20px var(--color-shadow-accent);
+    transform: scale(1.05);
+}
+
+.manage-profiles:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .profiles-list {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+    }
+
+    .profile img {
+        height: 160px;
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+        margin-top: 10px;
+    }
+
+    main {
+        padding: 90px 15px 30px;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .profiles-list {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+    }
+
+    .profile img {
+        height: 140px;
+    }
+
+    .manage-profiles {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    main {
+        padding: 80px 10px 20px;
+        gap: 30px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.profile:focus-visible {
+    outline: 3px solid var(--color-accent);
+    border-radius: 8px;
+}

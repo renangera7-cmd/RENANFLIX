@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Selecione um perfil para começar a assistir">
+    <title>RenanFLIX - Selecione um Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="brand-bar" aria-label="Marca RenanFlix">
+        <a href="catalogo/catalogo.html" class="brand-logo">RenanFlix</a>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Quem está assistindo?</h1>
+        </header>
+        
+        <section class="profiles-container">
+            <ul class="profiles-list">
+                <li>
+                    <a href="catalogo/catalogo.html" 
+                       class="profile profile-link" 
+                       data-profile-name="Renan"
+                       data-profile-image="/assets/perfil-1.jpg"
+                       aria-label="Acessar catálogo com o perfil Renan">
+                        <figure>
+                            <img src="/assets/perfil-1.jpg" alt="Um aviador de estilo steampunk com traje de couro e medidores de pressão posa diante de uma cidade industrial repleta de fumaça, engrenagens e dirigíveis.">
+                            <figcaption>Renan</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <a href="catalogo/catalogo.html" 
+                       class="profile profile-link" 
+                       data-profile-name="Alexandre"
+                       data-profile-image="/assets/perfil-2.png"
+                       aria-label="Acessar catálogo com o perfil Alexandre">
+                        <figure>
+                            <img src="/assets/perfil-2.png" alt="Uma aviadora steampunk com o rosto sujo de fuligem e traje de couro repleto de manômetros posa diante de uma cidade industrial com dirigíveis e engrenagens.">
+                            <figcaption>Alexandre</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li>
+                    <article class="profile profile--add" tabindex="0" aria-label="Adicionar novo perfil">
+                        <figure>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Ícone para adição de novo perfil">
+                            <figcaption>Adicionar Perfil</figcaption>
+                        </figure>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <button class="manage-profiles" aria-label="Abre o menu de gerenciamento de perfis">
+                Gerenciar perfis
+            </button>
+        </footer>
+    </main>
+
+    <script>
+        // Armazenar perfil ativo no localStorage
+        document.querySelectorAll('.profile-link').forEach(profileLink => {
+            profileLink.addEventListener('click', function(e) {
+                const profileName = this.getAttribute('data-profile-name');
+                const profileImage = this.getAttribute('data-profile-image');
+                
+                // Armazenar no localStorage
+                localStorage.setItem('activeProfile', JSON.stringify({
+                    name: profileName,
+                    image: profileImage,
+                    timestamp: new Date().toISOString()
+                }));
+                
+                console.log(`Perfil ativo: ${profileName}`);
+            });
+        });
+    </script>
+    <script src="catalogo/js/index.js"></script>
+</body>
+</html>
